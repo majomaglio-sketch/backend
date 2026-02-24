@@ -1,0 +1,8 @@
+{
+  "runtimeOptions": {
+    "additionalProbingPaths": [
+      "/home/syn/.dotnet/store/|arch|/|tfm|",
+      "/home/syn/.nuget/packages"
+    ]
+  }
+}

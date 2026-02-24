@@ -1,0 +1,3 @@
+is_global = true
+build_property.RootNamespace = KubboAPI
+build_property.ProjectDir = /home/syn/Documents/retrodevs/api/KubboAPI/
