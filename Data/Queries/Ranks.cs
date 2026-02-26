@@ -57,7 +57,7 @@ namespace RetroDevsAPI.Data.Queries
                     await connection.OpenAsync().ConfigureAwait(false);
                     MySqlCommand command = connection.CreateCommand();
 
-                    command.CommandText = "SELECT * FROM users WHERE rank = @permission AND hidden_staff = 0";
+                    command.CommandText = "SELECT * FROM users WHERE `rank` = @permission AND hidden_staff = 0";
                     command.Parameters.AddWithValue("@permission", permissionId);
 
                     DbDataReader reader = await command.ExecuteReaderAsync().ConfigureAwait(false);

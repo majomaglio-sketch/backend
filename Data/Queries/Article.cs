@@ -60,7 +60,7 @@ namespace RetroDevsAPI.Data.Queries{
                                 id = reader.GetInt32(reader.GetOrdinal("id")),
                                 user = await Misc.getFriendlyAccountById(reader.GetInt32(reader.GetOrdinal("user_id"))),
                                 comment = reader.GetString(reader.GetOrdinal("comment")),
-                                date = reader.GetDateTime(reader.GetOrdinal("date"))
+                                date = reader.GetInt32(reader.GetOrdinal("date"))
                             });
                         }
 

@@ -150,8 +150,39 @@ namespace RetroDevsAPI.Data.Queries
 
         public static async Task photos()
         {
-            Utils.Print.InfoPrint("topPhotos", "Photos disabled (Arcturus)");
-            await Task.CompletedTask;
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(Data.MySqlHandler.GetConnectionString()))
+                {
+                    await connection.OpenAsync();
+                    MySqlCommand command = connection.CreateCommand();
+                    command.CommandText = "SELECT * FROM camera_web ORDER BY id DESC LIMIT 10";
+
+                    DbDataReader reader = await command.ExecuteReaderAsync();
+                    Data.Lists.photos = new List<Classes.Photo>();
+
+                    while (reader.Read())
+                    {
+                        Data.Lists.photos.Add(new Classes.Photo()
+                        {
+                            id = reader.GetInt32(reader.GetOrdinal("id")),
+                            user = await Misc.getFriendlyAccountById(reader.GetInt32(reader.GetOrdinal("user_id"))),
+                            date = Utils.Date.RelativeDate(
+                                Utils.Date.GetDatetimeByTimestamp(
+                                    reader.GetInt32(reader.GetOrdinal("timestamp"))
+                                )
+                            ),
+                            photo = reader.GetString(reader.GetOrdinal("url"))
+                        });
+                    }
+                }
+
+                Utils.Print.SuccessPrint("topPhotos", "Photos loaded");
+            }
+            catch (Exception ex)
+            {
+                Utils.Print.ErrorPrint("topPhotos", ex.ToString());
+            }
         }
     }
 }
