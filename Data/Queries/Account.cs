@@ -179,7 +179,7 @@ namespace RetroDevsAPI.Data.Queries{
                 using (MySqlConnection connection = new MySqlConnection(Data.MySqlHandler.GetConnectionString())){
                     await connection.OpenAsync().ConfigureAwait(false);
                     MySqlCommand command = connection.CreateCommand();
-                    command.CommandText = "INSERT INTO users (username, look, password, mail, motto, account_created, last_online, auth_ticket, gender, rank, credits, pixels, points) VALUES (@username, @figure, @password, @email, @motto, @regTimestamp, @lastOnline, @authTicket, @gender, @rank, @credits, @pixels, @points)";
+                    command.CommandText = "INSERT INTO users (username, look, password, mail, motto, account_created, last_online, auth_ticket, gender, `rank`, credits, pixels, points) VALUES (@username, @figure, @password, @email, @motto, @regTimestamp, @lastOnline, @authTicket, @gender, @rank, @credits, @pixels, @points)";
                     command.Parameters.AddWithValue("@username", username);
                     command.Parameters.AddWithValue("@figure", figure);
                     command.Parameters.AddWithValue("@password", CryptSharp.Crypter.Blowfish.Crypt(password));
